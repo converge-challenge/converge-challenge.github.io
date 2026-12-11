@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONVERGE Challenge 2027</title>
+<meta name="description" content="CONVERGE Challenge 2027 — Multimodal Learning for 6G Wireless Communications. An IEEE SPS Challenge and ICASSP 2027 Signal Processing Grand Challenge on blockage prediction and beam prediction with synchronized vision and radio data recorded in a real-world mmWave deployment.">
+<meta property="og:title" content="CONVERGE Challenge 2027: Multimodal Learning for 6G Wireless Communications">
+<meta property="og:description" content="IEEE SPS Challenge · ICASSP 2027 Grand Challenge · Blockage and beam prediction · Real-world mmWave + RGB-D data · USD 5,000 prize pool · Registration open">
+<meta property="og:image" content="https://converge-challenge.github.io/assets/hallway_hero.jpg">
+<meta property="og:url" content="https://converge-challenge.github.io/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface-2:#eef2f6; --ink:#0d1b2a; --ink-2:#3c4b5c; --muted:#6a7889;
+  --line:#dde3ea; --accent:#0e8fa3; --accent-ink:#0a6f7f; --accent-soft:#e2f4f6; --warm:#e8653a; --warm-soft:#fdece5;
+  --hero-1:#07121f; --hero-2:#0b1d33;
+  --t1:#e8653a; --t2:#7a5af5; --t3:#0e8fa3; --t4:#d49a00;
+  --shadow:0 1px 2px rgba(13,27,42,.06),0 6px 24px -12px rgba(13,27,42,.18);
+  --radius:14px; --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a121c; --surface:#111c29; --surface-2:#172435; --ink:#e7edf4; --ink-2:#b4c1cf; --muted:#8696a8;
+    --line:#223246; --accent:#2cc4d6; --accent-ink:#5bd7e5; --accent-soft:#0f2e38; --warm:#ff8a5c; --warm-soft:#33201a;
+    --t1:#ff8a5c; --t2:#a08bff; --t3:#2cc4d6; --t4:#f0bf3a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -14px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a121c; --surface:#111c29; --surface-2:#172435; --ink:#e7edf4; --ink-2:#b4c1cf; --muted:#8696a8;
+  --line:#223246; --accent:#2cc4d6; --accent-ink:#5bd7e5; --accent-soft:#0f2e38; --warm:#ff8a5c; --warm-soft:#33201a;
+  --t1:#ff8a5c; --t2:#a08bff; --t3:#2cc4d6; --t4:#f0bf3a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 28px}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--hero-2) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{flex:none;width:170px;height:auto}
+@media (max-width:400px){.brand img{width:140px}.brand small{display:none}}
+.brand small{font-size:13px;font-weight:600;color:#8fb3c9;letter-spacing:.02em;padding-left:10px;border-left:1px solid rgba(255,255,255,.2)}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:7px 11px;border-radius:8px;color:#c4d4e2;font-size:14px;font-weight:500}
+.nav ul a:hover,.nav ul a.active{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.nav .icon-btn{background:none;border:1px solid rgba(255,255,255,.16);color:#c4d4e2;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;cursor:pointer;flex:none}
+.nav .icon-btn:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+#menuBtn{display:none}
+@media (max-width:960px){
+  #menuBtn{display:grid}
+  #themeBtn{margin-left:auto}
+  .nav .wrap{gap:10px}
+  .nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--hero-2);padding:8px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav ul.open{display:flex}
+  .nav ul a{padding:11px 12px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:var(--hero-1);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/hallway_hero.jpg) center 62%/cover no-repeat;opacity:.32;filter:saturate(.6)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(34,197,214,.22),transparent 60%),
+  radial-gradient(700px 400px at 0% 100%,rgba(255,138,92,.16),transparent 60%),
+  linear-gradient(180deg,rgba(7,18,31,.55) 0%,rgba(7,18,31,.85) 60%,var(--hero-1) 100%)}
+.hero .wrap{padding-top:84px;padding-bottom:56px}
+.waves{position:absolute;right:-60px;top:40px;width:560px;max-width:70vw;opacity:.5;z-index:-1;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9fe6ef;background:rgba(34,197,214,.1);border:1px solid rgba(34,197,214,.3);padding:6px 12px;border-radius:999px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#22c5d6;box-shadow:0 0 0 0 rgba(34,197,214,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,214,.6)}80%,100%{box-shadow:0 0 0 9px rgba(34,197,214,0)}}
+@media (prefers-reduced-motion:reduce){.eyebrow .dot{animation:none}html{scroll-behavior:auto}}
+.hero h1{font-size:clamp(38px,6.6vw,74px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:22px 0 14px}
+.hero h1 span{background:linear-gradient(90deg,#5ee0ee,#22c5d6 40%,#ff9f7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);color:#d3e0ea;max-width:760px;margin:0 0 8px;font-weight:500}
+.hero .sub{color:#9db1c3;max-width:720px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:#22c5d6;color:#05202a}
+.btn-primary:hover{background:#4fd6e3}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default;transform:none}
+.btn-line{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--accent-ink)}
+.btn .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.14)}
+
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:end}
+@media (min-width:980px){.hero-grid{grid-template-columns:1.55fr 1fr}}
+.countdown{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:20px 22px;backdrop-filter:blur(6px)}
+.countdown .lbl{font-size:13px;color:#9db1c3;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.countdown .what{font-size:18px;font-weight:700;margin:2px 0 14px}
+.cd-cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd-cells div{background:rgba(0,0,0,.25);border-radius:10px;padding:10px 4px;text-align:center}
+.cd-cells b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-cells span{font-size:11px;color:#9db1c3;text-transform:uppercase;letter-spacing:.06em}
+.countdown .date{margin-top:12px;font-size:14px;color:#c4d4e2}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden;margin-top:48px}
+@media (min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:rgba(7,18,31,.7);padding:18px 20px}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stats span{color:#9db1c3;font-size:14px}
+
+/* ---------- sections ---------- */
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--surface)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px}
+h2.sec{font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 22px}
+h2.sec::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(28px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+h3{font-size:20px;margin:0 0 8px;letter-spacing:-.01em}
+.intro{font-size:18px;color:var(--ink-2);max-width:780px;margin:0 0 40px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+.two{display:grid;gap:40px}
+.two > *{min-width:0}  /* let code blocks scroll instead of widening the page on phones */
+@media (min-width:900px){.two{grid-template-columns:1.1fr 1fr}}
+
+.new-list{display:grid;gap:12px;counter-reset:n}
+.new-list li{list-style:none;display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+section.alt .new-list li{background:var(--bg)}
+.new-list li::before{counter-increment:n;content:counter(n);flex:none;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;display:grid;place-items:center;font-size:14px}
+.new-list b{display:block}
+.new-list span{color:var(--ink-2);font-size:15px}
+ul.clean{padding:0;margin:0}
+
+/* tasks */
+.tasks{display:grid;gap:18px}
+@media (min-width:760px){.tasks{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.tasks{grid-template-columns:repeat(3,1fr)}}
+.task.soon{border-style:dashed;box-shadow:none;background:transparent}
+.task.soon h3,.task.soon p,.task.soon dd{color:var(--muted)}
+.task .soon-tag{display:inline-block;margin-left:8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.task{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--shadow);overflow:hidden}
+.task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.task .num{font:600 13px "JetBrains Mono",monospace;color:var(--c);letter-spacing:.04em}
+.task h3{font-size:22px;margin:4px 0 10px}
+.task p{color:var(--ink-2)}
+.task dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.task dt{color:var(--muted);font-weight:600}
+.task dd{margin:0}
+.metric-pill{display:inline-block;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:1px 8px;border-radius:6px}
+.note{margin-top:24px;padding:16px 20px;border-radius:12px;background:var(--accent-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-size:15px}
+
+/* testbeds */
+.sites{display:grid;gap:24px}
+@media (min-width:860px){.sites{grid-template-columns:1fr 1fr}}
+.site{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+section.alt .site{background:var(--bg)}
+.site figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+.site figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.site:hover figure img{transform:scale(1.03)}
+.site .body{padding:22px 24px 24px}
+.site .loc{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.site h3{margin:4px 0 10px}
+@media (min-width:860px){
+  .sites.one{grid-template-columns:1fr}
+  .sites.one .site{flex-direction:row}
+  .sites.one .site figure{flex:0 0 52%;aspect-ratio:auto;min-height:340px}
+  .sites.one .site figure img{object-position:left center}
+  .sites.one .site .body{padding:30px 32px;align-self:center}
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+
+/* pipeline */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);overflow-x:auto}
+.diagram svg{min-width:640px;width:100%;height:auto}
+.diagram text{font-family:Inter,sans-serif}
+.mods{display:grid;gap:16px;margin-top:28px}
+@media (min-width:860px){.mods{grid-template-columns:repeat(3,1fr)}}
+.mod{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.mod h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.mod h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mod p{font-size:15px;color:var(--ink-2);margin:0}
+
+.baseline{display:grid;gap:16px;margin-top:8px}
+@media (min-width:860px){.baseline{grid-template-columns:repeat(3,1fr)}}
+.bl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.bl .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);margin-bottom:12px}
+.bl p{font-size:15px;color:var(--ink-2);margin:0}
+
+/* evaluation */
+table{width:100%;border-collapse:collapse;font-size:15px}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td:first-child,td:nth-child(2){white-space:nowrap}
+td .tn{display:inline-block;width:22px;height:22px;border-radius:6px;font:600 12px/22px "JetBrains Mono",monospace;text-align:center;color:#fff;margin-right:8px}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:28px;padding:26px;border-radius:var(--radius);background:linear-gradient(135deg,var(--hero-2),#10314a);color:#fff}
+.formula .eq{font:500 clamp(22px,3.4vw,32px)/1.2 "JetBrains Mono",monospace;letter-spacing:-.01em}
+.formula .eq em{font-style:normal;color:#5ee0ee}
+.formula .eq sup{font-size:.5em}
+.formula ul{margin:0;padding-left:18px;color:#c4d4e2;font-size:15px;flex:1;min-width:260px}
+.formula li{margin:4px 0}
+
+/* participate */
+.steps{display:grid;gap:16px;counter-reset:s}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+section.alt .step{background:var(--bg)}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 13px "JetBrains Mono",monospace;color:var(--accent-ink);display:block;margin-bottom:6px}
+.step p{font-size:15px;color:var(--ink-2);margin:0}
+pre.tree{margin:0;background:var(--hero-1);color:#cfe3ee;border-radius:12px;padding:18px 20px;font:13.5px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
+pre.tree .c{color:#6f8aa0}
+pre.tree .h{color:#5ee0ee}
+.reg{display:grid;gap:24px;margin-top:20px;padding:26px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);scroll-margin-top:80px}
+@media (min-width:860px){.reg{grid-template-columns:1fr 1fr;align-items:center}}
+.reg h3{margin-top:0}
+.reg .btns{margin-top:16px}
+.rules{display:grid;gap:10px;margin:0;padding:0}
+.rules li{list-style:none;padding-left:28px;position:relative;color:var(--ink-2);font-size:15.5px}
+.rules li::before{content:"";position:absolute;left:4px;top:9px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+/* prizes */
+.prize-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:860px){.prize-grid{grid-template-columns:repeat(3,1fr)}}
+.prize{border-radius:12px;padding:18px;background:var(--surface);border:1px solid var(--line);text-align:center;box-shadow:var(--shadow)}
+.prize .amt{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.prize .who{font-size:14px;color:var(--muted);margin-top:2px}
+.prize-grid.one{grid-template-columns:1fr;max-width:460px}
+.prize.wild{border-style:dashed;border-color:var(--warm);background:var(--warm-soft)}
+.perks{display:grid;gap:16px;margin-top:24px}
+@media (min-width:860px){.perks{grid-template-columns:repeat(3,1fr)}}
+.perk{display:flex;gap:14px;align-items:flex-start}
+.perk .ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--warm-soft);color:var(--warm)}
+.perk p{margin:0;font-size:15px;color:var(--ink-2)}
+
+/* timeline */
+.timeline{position:relative;margin:0;padding:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 26px 44px}
+.timeline li:last-child{padding-bottom:0}
+.timeline .pt{position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
+.timeline li.done .pt{background:var(--accent);border-color:var(--accent)}
+.timeline li.done .pt::after{content:"";position:absolute;left:4px;top:2px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.timeline li.next .pt{border-color:var(--warm);background:var(--warm-soft);box-shadow:0 0 0 5px color-mix(in srgb,var(--warm) 18%,transparent)}
+.timeline .d{font:500 13.5px "JetBrains Mono",monospace;color:var(--muted)}
+.timeline .e{font-weight:600;font-size:17px}
+.timeline li.done .e{color:var(--ink-2)}
+.timeline .badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:5px;vertical-align:2px}
+.timeline li.next .badge{background:var(--warm);color:#fff}
+.timeline li.done .badge{background:var(--accent-soft);color:var(--accent-ink)}
+.icassp{border-radius:var(--radius);padding:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.icassp .big{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+
+/* organizers */
+.orgs{display:grid;gap:24px}
+@media (min-width:860px){.orgs{grid-template-columns:repeat(3,1fr)}}
+.org{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.org .inst{font-weight:700;font-size:16px}
+.org .dept{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.person{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13.5px;color:#fff;background:var(--av)}
+.person b{display:block;font-size:15px;font-weight:600}
+.person span{font-size:13px;color:var(--muted)}
+
+/* cite */
+.cite{position:relative;margin-top:14px}
+.cite pre{margin:0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:12.5px/1.6 "JetBrains Mono",monospace;overflow-x:auto;color:var(--ink-2);white-space:pre}
+.copy{position:absolute;top:10px;right:10px;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--accent)}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 16px;margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* contact / footer */
+.cta{border-radius:20px;padding:44px 32px;color:#fff;background:
+  radial-gradient(600px 300px at 100% 0%,rgba(34,197,214,.3),transparent 60%),
+  linear-gradient(135deg,var(--hero-2),#0f2c44);display:grid;gap:24px;align-items:center}
+@media (min-width:860px){.cta{grid-template-columns:1.4fr auto;padding:48px 52px}}
+.cta h2{color:#fff}
+.cta p{color:#c4d4e2;margin:0}
+footer{background:var(--hero-1);color:#8fa3b6;font-size:14px;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer a{color:#c4d4e2}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CONVERGE Challenge 2027, back to top">
+      <img src="assets/converge_logo_white.png" alt="CONVERGE" width="170" height="17">
+      <small>Challenge 2027</small>
+    </a>
+    <ul id="menu">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#participate">Participate</a></li>
+      <li><a href="#timeline">Dates</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="waves" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <g stroke="#22c5d6" stroke-width="1.4">
+      <path d="M80 320a240 240 0 0 1 240 -240" opacity=".9"/>
+      <path d="M120 320a200 200 0 0 1 200 -200" opacity=".7"/>
+      <path d="M160 320a160 160 0 0 1 160 -160" opacity=".55"/>
+      <path d="M200 320a120 120 0 0 1 120 -120" opacity=".4"/>
+      <path d="M240 320a80 80 0 0 1 80 -80" opacity=".3"/>
+    </g>
+    <circle cx="320" cy="320" r="6" fill="#ff8a5c"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>IEEE SPS Challenge Program · ICASSP 2027 Grand Challenge</span>
+        <h1>CONVERGE<br><span>Challenge 2027</span></h1>
+        <p class="lede">Multimodal Learning for 6G Wireless Communications</p>
+        <p class="sub">Leverage synchronized real-world visual and radio data to develop innovative machine learning solutions for next-generation wireless communications.</p>
+        <div class="btns">
+          <a class="btn btn-primary" data-link="register" href="#register">Register your team</a>
+          <a class="btn btn-ghost" href="#overview">Call for participation</a>
+        </div>
+      </div>
+      <aside class="countdown" id="countdown" aria-live="polite">
+        <div class="lbl">Next deadline</div>
+        <div class="what" id="cdWhat">Registration deadline</div>
+        <div class="cd-cells">
+          <div><b id="cdD">--</b><span>days</span></div>
+          <div><b id="cdH">--</b><span>hours</span></div>
+          <div><b id="cdM">--</b><span>min</span></div>
+          <div><b id="cdS">--</b><span>sec</span></div>
+        </div>
+        <div class="date" id="cdDate"></div>
+      </aside>
+    </div>
+    <div class="stats">
+      <div><b>Blockage &amp; Beam</b><span>prediction tasks · more may follow</span></div>
+      <div><b>28 GHz</b><span>real mmWave link + RGB-D camera</span></div>
+      <div><b>USD 5,000</b><span>prize pool · IEEE SPS</span></div>
+      <div><b>Top 5</b><span>teams invited to ICASSP 2027</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="wrap">
+    <h2 class="sec">Call for participation</h2>
+    <div class="two">
+      <div class="reveal">
+        <p>As wireless systems move toward 6G, they increasingly rely on millimetre-wave and potentially sub-terahertz spectrum to deliver extended reality and ultra-high-definition streaming. At these frequencies links are fragile: path loss, blockage and beam misalignment force frequent beam training and channel acquisition, creating substantial overhead — especially in dynamic environments.</p>
+        <p>Cameras observe what radios cannot: the geometry of the scene, where the user is and how they move, and the obstacles about to cut the link. Combining these visual cues with radio measurements enables proactive network adaptation.</p>
+        <p>The CONVERGE Challenge invites researchers and industry practitioners from wireless communications, signal processing, computer vision and machine learning to address these problems. Participants receive synchronized visual and radio data and may use either modality or both.</p>
+        <p class="muted">The CONVERGE Challenge is part of the IEEE SPS Challenge Program and is held as an ICASSP 2027 Signal Processing Grand Challenge. It builds on the experimental infrastructure of the Horizon Europe <a href="https://www.converge-project.eu" target="_blank" rel="noopener">CONVERGE project</a>.</p>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:14px">What's new since ICASSP 2026</h3>
+        <ul class="new-list clean">
+          <li><div><b>Beam prediction as a central benchmark</b><span>An open problem that the 2026 edition could not cover. Labels come from the beam management of a real 28 GHz base station switching between several beams.</span></div></li>
+          <li><div><b>A new, realistic site</b><span>The EURECOM entrance hall in France: a large open indoor space where the user equipment (UE) moves along varied routes while people and other obstacles block the line of sight.</span></div></li>
+          <li><div><b>A larger dataset</b><span>More recordings than in 2026, covering a range of routes and blockage situations.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TASKS ============ -->
+<section id="tasks" class="alt">
+  <div class="wrap">
+    <h2 class="sec">Challenge tasks</h2>
+    <p class="intro">Teams may take part in one or more tasks. Each task is ranked separately.</p>
+    <div class="tasks">
+      <article class="task reveal" style="--c:var(--t1)">
+        <div class="num">TASK 01</div>
+        <h3>Blockage Prediction</h3>
+        <p>Forecast whether the line of sight between the base station and the user will be blocked a short time ahead, so the network can adapt before the link drops.</p>
+      </article>
+      <article class="task reveal" style="--c:var(--t4)">
+        <div class="num">TASK 02</div>
+        <h3>Beam Prediction</h3>
+        <p>Predict which beam will be best a short time ahead, cutting the overhead of exhaustive beam training.</p>
+      </article>
+      <article class="task soon reveal" style="--c:var(--t3)">
+        <div class="num">TASK 03</div>
+        <h3>Channel Prediction <span class="soon-tag">under consideration</span></h3>
+        <p>Predict the future radio channel of the serving beam to reduce channel-estimation overhead. Interested? Let us know when you register.</p>
+      </article>
+    </div>
+    <div class="note"><b>Full task definitions follow with the data.</b> Prediction horizons, input and output formats and evaluation metrics will be released together with the dataset and the starting kit. Registered teams will be notified by e-mail.</div>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data">
+  <div class="wrap">
+    <h2 class="sec">Dataset</h2>
+    <p class="intro">All data for this edition are recorded at a real-world site. Vision and radio are time-synchronized with the Precision Time Protocol (PTP). For every task, models may use any visual and radio data from the same recording up to the current time.</p>
+    <div class="sites one" style="margin-top:28px">
+      <article class="site reveal">
+        <figure><img src="assets/eurecom.jpg" alt="EURECOM entrance hall, with the 28 GHz radio unit mounted on the left wall" loading="lazy"></figure>
+        <div class="body">
+          <div class="loc">EURECOM · Sophia Antipolis, France</div>
+          <h3>EURECOM Entrance Hall</h3>
+          <p>A 28 GHz Open RAN base station built on OpenAirInterface serves a commercial smartphone (UE) that moves through a large, open entrance hall while people and other obstacles block the line of sight. A stereo RGB-D camera next to the base station records the scene.</p>
+          <div class="chips"><span class="chip">mmWave · 28 GHz</span><span class="chip">OpenAirInterface gNB</span><span class="chip">Multiple beams</span><span class="chip">Smartphone UE</span><span class="chip">PTP-synced stereo RGB-D</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mods">
+      <div class="mod reveal"><h3><i style="background:var(--t4)"></i>Visual data</h3><p>Stereo RGB images and disparity maps from the RGB-D camera, with calibration parameters for metric-scale processing.</p></div>
+      <div class="mod reveal"><h3><i style="background:var(--t1)"></i>Radio data</h3><p>Uplink SRS channel estimates of the mmWave link, together with the serving beam of the base station.</p></div>
+      <div class="mod reveal"><h3><i style="background:var(--accent)"></i>Ground truth</h3><p>Annotated blockage states (Task 1) and the beam selected by the base station's beam management (Task 2).</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:15px">A fully labeled training set, a baseline and a starting kit will be released in mid-December 2026, together with the data specification. Final rankings use a held-out test set whose inputs and labels remain private.</p>
+  </div>
+</section>
+
+<!-- ============ PARTICIPATE ============ -->
+<section id="participate" class="alt">
+  <div class="wrap">
+    <h2 class="sec">Guidelines for participants</h2>
+    <div class="steps" style="margin-top:28px">
+      <div class="step reveal"><h3>Register</h3><p>Register your team: team name, each member's full name and affiliation, and a contact e-mail. See below.</p></div>
+      <div class="step reveal"><h3>Build</h3><p>Download the training data, baseline and starting kit once they are released, and develop your models.</p></div>
+      <div class="step reveal"><h3>Submit</h3><p>Submit your trained model together with your complete code. The organizers run the model on the hidden test set.</p></div>
+    </div>
+
+    <div class="reg reveal" id="register">
+      <div>
+        <h3>Register your team</h3>
+        <p class="muted" style="font-size:15px;margin:0">Each person may belong to only one team. One form per team.</p>
+      </div>
+      <div class="btns" style="margin-top:0"><a class="btn btn-primary" data-link="register" href="#register">Open the registration form</a></div>
+    </div>
+
+    <div class="two" style="margin-top:44px">
+      <div class="reveal">
+        <h3>What you submit</h3>
+        <p class="muted" style="font-size:15px">Teams submit trained models (ONNX) and their complete code. The organizers run each model on the hidden test set, so all teams are evaluated under the same conditions.</p>
+<pre class="tree"><span class="h">final submission</span>, per task
+  model    <span class="c"># ONNX</span>
+  code     <span class="c"># training + inference</span>
+  README   <span class="c"># how to reproduce</span></pre>
+      </div>
+      <div class="reveal">
+        <h3>Rules</h3>
+        <ul class="rules">
+          <li>Each person may belong to <b>only one</b> team.</li>
+          <li>Models may freely use any data from the same recording up to time <i>t</i>, and nothing after <i>t</i>.</li>
+          <li>Final submissions must include the complete code. Results that cannot be reproduced from it may be excluded from the ranking.</li>
+          <li>Participants retain ownership of their methods and models; open-sourcing after the challenge is encouraged.</li>
+          <li>By submitting, participants grant the organizers permission to use the submitted materials for evaluation and challenge-related publications, and are responsible for not infringing third-party rights.</li>
+          <li>IP rights for the data and baseline code remain with the organizers.</li>
+          <li>Detailed rules are published with the starting kit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">Prizes &amp; publication</h3>
+    <p class="muted" style="font-size:15px;max-width:760px">A prize pool of USD 5,000, funded by the IEEE SPS Challenge Program, will be awarded to the winning teams. How it is split across the tasks will be announced with the task details.</p>
+    <div class="prize-grid one reveal">
+      <div class="prize"><div class="amt">USD 5,000</div><div class="who">Prize pool · funded by the IEEE SPS Challenge Program</div></div>
+    </div>
+    <div class="perks">
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><b>2-page ICASSP paper</b><p>The top five teams are invited to submit a 2-page paper published in the ICASSP 2027 proceedings.</p></div></div>
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-6 9 6M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></div><div><b>Present in Toronto</b><p>Winners present their approaches at the dedicated ICASSP 2027 SPGC session.</p></div></div>
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></div><div><b>Journal invitation</b><p>Teams presenting in person are invited to submit a full-length paper to the IEEE Open Journal of Signal Processing (OJ-SP).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <div class="wrap">
+    <h2 class="sec">Important dates</h2>
+    <div class="two" style="margin-top:28px">
+      <ol class="timeline reveal" id="tl">
+        <li data-date="2026-12-20"><span class="pt"></span><div class="d">Mid-December 2026</div><div class="e">Training data, baseline &amp; starting kit release</div></li>
+        <li data-date="2027-01-10"><span class="pt"></span><div class="d">Jan 10, 2027</div><div class="e">Registration deadline</div></li>
+        <li data-date="2027-01-14"><span class="pt"></span><div class="d">Jan 14, 2027</div><div class="e">Submission deadline</div></li>
+        <li data-date="2027-01-18"><span class="pt"></span><div class="d">Jan 18, 2027</div><div class="e">Results &amp; rankings notification</div></li>
+        <li data-date="2027-01-23"><span class="pt"></span><div class="d">Jan 23, 2027</div><div class="e">2-page papers due (by invitation)</div></li>
+        <li data-date="2027-01-28"><span class="pt"></span><div class="d">Jan 28, 2027</div><div class="e">Camera-ready submission</div></li>
+        <li data-date="2027-05-21"><span class="pt"></span><div class="d">May 16–21, 2027</div><div class="e">ICASSP 2027 SPGC session &amp; winners announcement</div></li>
+      </ol>
+      <div class="reveal">
+        <div class="icassp">
+          <p class="kicker" style="margin:0">Conference</p>
+          <div class="big">ICASSP 2027</div>
+          <p class="muted">Toronto, Canada · May 16–21, 2027</p>
+          <p style="font-size:15px;color:var(--ink-2);margin:0">The challenge concludes at the ICASSP 2027 Grand Challenge session, where the top teams present their work.</p>
+        </div>
+        <div class="icassp" style="margin-top:16px">
+          <p class="kicker" style="margin:0">Challenge program</p>
+          <div class="big">IEEE SPS</div>
+          <p class="muted">Signal Processing Society Challenge Program</p>
+          <p style="font-size:15px;color:var(--ink-2);margin:0">The CONVERGE Challenge is part of the IEEE SPS Challenge Program, which funds the USD 5,000 prize pool.</p>
+        </div>
+        <div class="icassp" style="margin-top:16px">
+          <p class="kicker" style="margin:0">Previous edition</p>
+          <h3 style="margin-top:6px"><a href="https://converge-project.eu/converge-icassp-2026-sp-grand-challenge/" target="_blank" rel="noopener">ICASSP 2026 CONVERGE Challenge ↗</a></h3>
+          <p style="font-size:15px;color:var(--ink-2);margin:0">Data recorded in the CONVERGE chamber at INESC TEC, Porto.</p>
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:16px">All deadlines are 23:59 Anywhere on Earth (AoE). Paper dates follow the ICASSP 2027 SPGC schedule and may be adjusted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORGANIZERS ============ -->
+<section id="organizers" class="alt">
+  <div class="wrap">
+    <h2 class="sec">Organizing committee</h2>
+    <div class="orgs" style="margin-top:28px">
+      <div class="org reveal">
+        <div class="inst">EURECOM</div>
+        <div class="dept">Communication Systems Dept. · France</div>
+        <div class="person"><span class="avatar" style="--av:#0e8fa3">JC</span><div><b>Jichao Chen</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#0e8fa3">BM</span><div><b>Behrad Mahmoudi</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#0e8fa3">RK</span><div><b>Raymond Knopp</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#0e8fa3">DS</span><div><b>Dirk Slock</b></div></div>
+      </div>
+      <div class="org reveal">
+        <div class="inst">EURECOM</div>
+        <div class="dept">Data Science Dept. · France</div>
+        <div class="person"><span class="avatar" style="--av:#7a5af5">SM</span><div><b>Simone Melcarne</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#7a5af5">JD</span><div><b>Jean-Luc Dugelay</b></div></div>
+      </div>
+      <div class="org reveal">
+        <div class="inst">INESC TEC</div>
+        <div class="dept">Faculdade de Engenharia, Univ. do Porto · Portugal</div>
+        <div class="person"><span class="avatar" style="--av:#e8653a">FT</span><div><b>Filipe B. Teixeira</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#e8653a">FR</span><div><b>Francisco M. Ribeiro</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#e8653a">MR</span><div><b>Manuel Ricardo</b></div></div>
+        <div class="person"><span class="avatar" style="--av:#e8653a">LP</span><div><b>Luis M. Pessoa</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">FAQ</h2>
+    <div style="max-width:860px;margin-top:24px" class="reveal">
+      <details><summary>When will the data and the full task details be available?</summary><p>In mid-December 2026, together with the baseline and the starting kit. The release includes the task definitions, prediction horizons, input and output formats, evaluation metrics and submission instructions. Registered teams are notified by e-mail.</p></details>
+      <details><summary>Do teams have to take part in every task?</summary><p>No. Each task is ranked separately, and teams may take part in one or more tasks.</p></details>
+      <details><summary>Can I use only radio data, or only vision?</summary><p>Yes. Any combination of the provided modalities is allowed, as long as only data from the same recording up to time <i>t</i> is used.</p></details>
+      <details><summary>Why submit a model rather than predictions?</summary><p>The test recordings are continuous: anyone holding the test inputs could look at later frames to infer whether the link will be blocked or which beam comes next. Running every model on the organizers' side rules this out and evaluates all teams under the same conditions.</p></details>
+      <details><summary>What happens to my code?</summary><p>It is used only by the organizers to verify and reproduce your results. You keep ownership of your methods and models, and we encourage you to open-source them after the challenge.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Ready to converge vision and radio?</h2>
+        <p>Register your team before January 10, 2027. Questions about the data, tasks or rules? Write to <a class="mono" data-mail style="color:#9fe6ef"></a>.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" data-link="register" href="#register">Register</a>
+        <a class="btn btn-ghost" data-link="contact" href="#">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 CONVERGE Challenge organizers · EURECOM &amp; INESC TEC</div>
+    <div>Part of the <a href="https://www.converge-project.eu" target="_blank" rel="noopener">CONVERGE project</a> · IEEE SPS Challenge Program · ICASSP 2027</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Site configuration — fill in links when they go live.
+   Empty values render the button as "soon" (or fall back to e-mail).
+------------------------------------------------------------------- */
+const CONFIG = {
+  contactEmail: "jichao.chen@eurecom.fr",
+  links: {
+    register: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jTvCgGGRI0K1UW1GnegVsMMdH8aEGTlHuivVrX3seZVUNFlMRFJaVkxFNVJLT09SVTJaVkRIQ1o5TC4u",   // Microsoft Forms link (empty → on-page e-mail instructions)
+    data:     "",   // IEEE DataPort dataset page
+    baseline: "",   // GitHub repository with baseline code
+    docs:     ""    // data specification / documentation
+  },
+  // Deadlines are taken as end of day, Anywhere on Earth (UTC-12).
+  deadlines: [
+    { label: "Registration deadline", date: "2027-01-10" },
+    { label: "Submission deadline",   date: "2027-01-14" },
+    { label: "2-page papers due",     date: "2027-01-23" },
+    { label: "Camera-ready",          date: "2027-01-28" }
+  ]
+};
+
+const aoeEnd = d => new Date(d + "T23:59:59-12:00");
+const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+
+/* links */
+const mail = (subject, body) => `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}` + (body ? `&body=${encodeURIComponent(body)}` : "");
+document.querySelectorAll("[data-link]").forEach(a => {
+  const key = a.dataset.link, url = CONFIG.links[key];
+  if (key === "contact") { a.href = mail("CONVERGE Challenge 2027"); return; }
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; return; }
+  if (key === "register") { a.href = "#register"; return; }   // no form yet: on-page instructions
+  a.setAttribute("aria-disabled","true"); a.removeAttribute("href");
+  a.insertAdjacentHTML("beforeend",' <span class="tag">soon</span>');
+});
+document.querySelectorAll("[data-mail]").forEach(a => { a.textContent = CONFIG.contactEmail; a.href = mail("CONVERGE Challenge 2027"); });
+
+/* countdown */
+const cd = { what:cdWhat, date:cdDate, d:cdD, h:cdH, m:cdM, s:cdS };
+function tick(){
+  const now = new Date();
+  const next = CONFIG.deadlines.find(x => aoeEnd(x.date) > now);
+  if (!next) { document.getElementById("countdown").hidden = true; return; }
+  let s = Math.max(0, Math.floor((aoeEnd(next.date) - now)/1000));
+  cd.what.textContent = next.label; cd.date.textContent = fmt(next.date) + " · 23:59 AoE";
+  cd.d.textContent = Math.floor(s/86400); s%=86400;
+  cd.h.textContent = String(Math.floor(s/3600)).padStart(2,"0"); s%=3600;
+  cd.m.textContent = String(Math.floor(s/60)).padStart(2,"0");
+  cd.s.textContent = String(s%60).padStart(2,"0");
+}
+tick(); setInterval(tick, 1000);
+
+/* timeline status */
+(function(){
+  const now = new Date(); let marked = false;
+  document.querySelectorAll("#tl li").forEach(li => {
+    const end = aoeEnd(li.dataset.date), e = li.querySelector(".e");
+    if (end < now) { li.classList.add("done"); e.insertAdjacentHTML("beforeend",'<span class="badge">done</span>'); }
+    else if (!marked) { li.classList.add("next"); e.insertAdjacentHTML("beforeend",'<span class="badge">next</span>'); marked = true; }
+  });
+})();
+
+/* theme toggle */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch(e){}
+themeBtn.addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch(e){}
+});
+
+/* mobile menu */
+menuBtn.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+/* active nav + reveal */
+const links = [...menu.querySelectorAll("a")];
+const sections = [...document.querySelectorAll("main section[id]")];
+function spy(){
+  const y = scrollY + innerHeight * 0.35;
+  let cur = ""; sections.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
+  links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}
+addEventListener("scroll", spy, { passive: true }); spy();
+const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal").forEach(el => rv.observe(el));
+
+/* copy buttons (BibTeX, registration template, e-mail address) */
+const toast = document.getElementById("toast");
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const text = document.getElementById(b.dataset.copy).textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e) {   // older browsers or a page opened without https
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { ok = document.execCommand("copy"); } catch(_) {}
+    t.remove();
+  }
+  toast.textContent = ok ? (b.dataset.copyMsg || "BibTeX copied") : "Copy failed — select the text manually";
+  toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1600);
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Publish only the page and the files it uses
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/assets/
+/assets/*
+!/assets/apple-touch-icon.png
+!/assets/converge_logo_white.png
+!/assets/eurecom.jpg
+!/assets/hallway_hero.jpg
+!/assets/icon-192.png
+!/assets/icon-32.png
