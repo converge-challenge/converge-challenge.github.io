@@ -146,7 +146,6 @@ ul.clean{padding:0;margin:0}
 /* tasks */
 .tasks{display:grid;gap:18px}
 @media (min-width:760px){.tasks{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:960px){.tasks{grid-template-columns:repeat(3,1fr)}}
 .task.soon{border-style:dashed;box-shadow:none;background:transparent}
 .task.soon h3,.task.soon p,.task.soon dd{color:var(--muted)}
 .task .soon-tag{display:inline-block;margin-left:8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
@@ -416,11 +415,6 @@ footer a{color:#c4d4e2}
         <div class="num">TASK 02</div>
         <h3>Beam Prediction</h3>
         <p>Predict which beam will be best a short time ahead, cutting the overhead of exhaustive beam training.</p>
-      </article>
-      <article class="task soon reveal" style="--c:var(--t3)">
-        <div class="num">TASK 03</div>
-        <h3>Channel Prediction <span class="soon-tag">under consideration</span></h3>
-        <p>Predict the future radio channel of the serving beam to reduce channel-estimation overhead. Interested? Let us know when you register.</p>
       </article>
     </div>
     <div class="note"><b>Full task definitions follow with the data.</b> Prediction horizons, input and output formats and evaluation metrics will be released together with the dataset and the starting kit. Registered teams will be notified by e-mail.</div>
