@@ -151,6 +151,25 @@ ul.clean{padding:0;margin:0}
 .task .soon-tag{display:inline-block;margin-left:8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
 .task{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--shadow);overflow:hidden}
 .task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.task .cfig{display:block;width:100%;max-width:420px;height:auto;margin:18px auto 0;color:var(--c)}
+.cfig .dev{fill:var(--surface-2);stroke:var(--muted);stroke-width:1}
+.cfig .mast{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.2;stroke-linejoin:round}
+.cfig .base{stroke:var(--ink-2);stroke-width:1.4;stroke-linecap:round}
+.cfig .ant,.cfig .camb{fill:var(--ink-2)}
+.cfig .lens{fill:var(--surface)}
+.cfig .lens-i{fill:var(--accent)}
+.cfig .sig{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round}
+.cfig .ue{fill:var(--accent)}
+.cfig .ue-s{fill:var(--surface);opacity:.85}
+.cfig .now{fill:var(--accent);stroke:var(--accent)}
+.cfig .los{stroke:var(--accent);stroke-width:2}
+.cfig .fut{fill:var(--c);fill-opacity:.22;stroke:var(--c);stroke-width:1.3;stroke-dasharray:3 2}
+.cfig .move{fill:none;stroke:var(--c);stroke-width:1.3;stroke-dasharray:3 3}
+.cfig .beam{fill:var(--muted);fill-opacity:.14}
+.cfig .beam.on{fill:var(--accent);fill-opacity:.35}
+.cfig .beam.next{fill:var(--c);fill-opacity:.35}
+.cfig text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}
+.cfig text.k{fill:var(--ink-2);font-weight:600}
 .task .num{font:600 13px "JetBrains Mono",monospace;color:var(--c);letter-spacing:.04em}
 .task h3{font-size:22px;margin:4px 0 10px}
 .task p{color:var(--ink-2)}
@@ -410,11 +429,43 @@ footer a{color:#c4d4e2}
         <div class="num">TASK 01</div>
         <h3>Blockage Prediction</h3>
         <p>Forecast whether the line of sight between the base station and the user will be blocked a short time ahead, so the network can adapt before the link drops.</p>
+        <svg class="cfig" viewBox="0 -24 290 200" role="img" aria-label="A person or object moves toward the line of sight between the base station and the UE. Task 1 predicts whether the line of sight will be blocked at time t + H.">
+          <defs><marker id="arT1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <line class="los" x1="58" y1="78" x2="262" y2="78"/>
+          <g transform="translate(40 78)"><polygon class="mast" points="-2.5,9 2.5,9 9,52 -9,52"/><line class="base" x1="-14" y1="52" x2="14" y2="52"/><rect class="ant" x="-4" y="-11" width="8" height="20" rx="2"/><rect class="camb" x="-10.5" y="20.5" width="21" height="13" rx="3"/><circle class="lens" cx="0" cy="27" r="4.6"/><circle class="lens-i" cx="0" cy="27" r="2.2"/><path class="sig" d="M9 -5A7 7 0 0 1 9 5M13 -8.5A11 11 0 0 1 13 8.5"/></g>
+          <rect class="ue" x="263" y="66" width="13" height="24" rx="2.5"/><rect class="ue-s" x="265.5" y="69.5" width="8" height="15" rx="1"/>
+          <circle class="dev" cx="160" cy="134" r="8"/>
+          <path class="move" d="M160 124 L160 92" marker-end="url(#arT1)"/>
+          <circle class="fut" cx="160" cy="78" r="8"/>
+          <text x="76" y="70">line of sight</text>
+          <text class="k" x="174" y="60">t + H: blocked?</text>
+          <text x="174" y="138">obstacle now (t)</text>
+          <text x="40" y="150" text-anchor="middle">base station</text>
+          <text x="40" y="164" text-anchor="middle">with camera</text>
+          <text x="269.5" y="108" text-anchor="middle">UE</text>
+        </svg>
       </article>
       <article class="task reveal" style="--c:var(--t4)">
         <div class="num">TASK 02</div>
         <h3>Beam Prediction</h3>
         <p>Predict which beam will be best a short time ahead, reducing the overhead of exhaustive beam training.</p>
+        <svg class="cfig" viewBox="0 0 290 200" role="img" aria-label="Top view: the base station has six beams. The UE is in one beam now and moves into another. Task 2 predicts the best beam at time t + H.">
+          <defs><marker id="arT2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <polygon class="beam" points="40,100 164.9,13.9 177.9,36.6"/>
+          <polygon class="beam" points="40,100 180.1,41.4 188.1,66.3"/>
+          <polygon class="beam on" points="40,100 189.3,71.4 192,97.4"/>
+          <polygon class="beam" points="40,100 192,102.6 189.3,128.6"/>
+          <polygon class="beam next" points="40,100 188.1,133.7 180.1,158.6"/>
+          <polygon class="beam" points="40,100 177.9,163.4 164.9,186.1"/>
+          <g transform="translate(40 100)"><polygon class="mast" points="-2.5,9 2.5,9 9,52 -9,52"/><line class="base" x1="-14" y1="52" x2="14" y2="52"/><rect class="ant" x="-4" y="-11" width="8" height="20" rx="2"/><rect class="camb" x="-10.5" y="20.5" width="21" height="13" rx="3"/><circle class="lens" cx="0" cy="27" r="4.6"/><circle class="lens-i" cx="0" cy="27" r="2.2"/></g>
+          <rect class="ue" x="155" y="75" width="13" height="22" rx="2.5"/><rect class="ue-s" x="157.5" y="78.5" width="8" height="13" rx="1"/>
+          <path class="move" d="M166 99 Q172 114 162 125" marker-end="url(#arT2)"/>
+          <rect class="fut" x="151" y="128" width="11" height="20" rx="2"/>
+          <text x="200" y="88">beam now (t)</text>
+          <text class="k" x="196" y="152">best at t + H?</text>
+          <text x="40" y="172" text-anchor="middle">base station</text>
+          <text x="40" y="186" text-anchor="middle">6 beams</text>
+        </svg>
       </article>
     </div>
     <div class="note"><b>Full task definitions follow with the data.</b> Prediction horizons, input and output formats and evaluation metrics will be released together with the dataset and the starting kit. Registered teams will be notified by e-mail.</div>
