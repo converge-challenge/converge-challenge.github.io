@@ -151,7 +151,8 @@ ul.clean{padding:0;margin:0}
 .task .soon-tag{display:inline-block;margin-left:8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
 .task{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--shadow);overflow:hidden}
 .task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-.task .cfig{display:block;width:100%;max-width:420px;height:auto;margin:18px auto 0;color:var(--c)}
+.task{display:flex;flex-direction:column}
+.task .cfig{display:block;width:100%;max-width:420px;height:auto;margin:auto auto 0;padding-top:12px;color:var(--c)}
 .cfig .dev{fill:var(--surface-2);stroke:var(--muted);stroke-width:1}
 .cfig .mast{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.2;stroke-linejoin:round}
 .cfig .base{stroke:var(--ink-2);stroke-width:1.4;stroke-linecap:round}
@@ -429,7 +430,7 @@ footer a{color:#c4d4e2}
         <div class="num">TASK 01</div>
         <h3>Blockage Prediction</h3>
         <p>Forecast whether the line of sight between the base station and the user will be blocked a short time ahead, so the network can adapt before the link drops.</p>
-        <svg class="cfig" viewBox="0 -24 290 200" role="img" aria-label="A person or object moves toward the line of sight between the base station and the UE. Task 1 predicts whether the line of sight will be blocked at time t + H.">
+        <svg class="cfig" viewBox="0 -22 290 200" role="img" aria-label="A person or object moves toward the line of sight between the base station and the UE. Task 1 predicts whether the line of sight will be blocked at time t + H.">
           <defs><marker id="arT1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
           <line class="los" x1="58" y1="78" x2="262" y2="78"/>
           <g transform="translate(40 78)"><polygon class="mast" points="-2.5,9 2.5,9 9,52 -9,52"/><line class="base" x1="-14" y1="52" x2="14" y2="52"/><rect class="ant" x="-4" y="-11" width="8" height="20" rx="2"/><rect class="camb" x="-10.5" y="20.5" width="21" height="13" rx="3"/><circle class="lens" cx="0" cy="27" r="4.6"/><circle class="lens-i" cx="0" cy="27" r="2.2"/><path class="sig" d="M9 -5A7 7 0 0 1 9 5M13 -8.5A11 11 0 0 1 13 8.5"/></g>
