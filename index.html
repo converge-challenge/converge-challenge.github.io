@@ -407,7 +407,7 @@ footer a{color:#c4d4e2}
       <div><b>Blockage &amp; Beam</b><span>prediction tasks · more may follow</span></div>
       <div><b>28 GHz</b><span>real mmWave link + RGB-D camera</span></div>
       <div><b>USD 5,000</b><span>prize pool · IEEE SPS</span></div>
-      <div><b>Top 5</b><span>teams invited to ICASSP 2027</span></div>
+      <div><b>Up to 5</b><span>teams invited to submit a paper</span></div>
     </div>
   </div>
 </header>
@@ -422,6 +422,7 @@ footer a{color:#c4d4e2}
       <div>
         <h2 class="news-h">Latest updates</h2>
         <ul class="news-list">
+          <li><time datetime="2026-12-21">Dec 21, 2026</time><span>Rules and FAQ updated: team size and use of AI tools. <a href="#participate">See the rules</a>.</span></li>
           <li><time datetime="2026-12-20">Dec 20, 2026</time><span>Training data, starting kit and participant guidelines released. <a href="#resources">Get them here</a>.</span></li>
           <li><span></span><span>Registration open. <a href="#register">Register your team</a>.</span></li>
         </ul>
@@ -512,7 +513,7 @@ footer a{color:#c4d4e2}
 <section id="data">
   <div class="wrap">
     <h2 class="sec">Dataset</h2>
-    <p class="intro">All data for this edition are recorded at a real-world site. Vision and radio are time-synchronized with the Precision Time Protocol (PTP). Models may use the inputs provided for each task, from the same recording up to the current time. In Task 2, the serving beam is what you predict, so it is not an input.</p>
+    <p class="intro">All data for this edition are recorded at a real-world site. Vision and radio are time-synchronized with the Precision Time Protocol (PTP). Models may use the inputs provided for each task, from the same recording up to the current time.</p>
     <div class="sites one" style="margin-top:28px">
       <article class="site reveal">
         <figure><img src="assets/eurecom.jpg" alt="EURECOM entrance hall, with the 28 GHz radio unit mounted on the left wall" loading="lazy"></figure>
@@ -552,7 +553,7 @@ footer a{color:#c4d4e2}
     <div class="reg reveal" id="register">
       <div>
         <h3>Register your team</h3>
-        <p class="muted" style="font-size:15px;margin:0">Each person may belong to only one team. One form per team. After you submit the form, you will see the link and the password for the training data.</p>
+        <p class="muted" style="font-size:15px;margin:0">Participation is free and open to individuals and teams of up to six members, including the team leader. Independent researchers are welcome. Each participant may belong to only one team. Please submit only one registration form per team. Upon submission, you will see the link and the password for the training data.</p>
       </div>
       <div class="btns" style="margin-top:0"><a class="btn btn-primary" data-link="register" href="#register">Open the registration form</a></div>
     </div>
@@ -573,16 +574,18 @@ footer a{color:#c4d4e2}
 <pre class="tree"><span class="h">final submission</span>, one ZIP file
   model    <span class="c"># ONNX, one per task</span>
   code     <span class="c"># training + inference</span>
-  README   <span class="c"># how to reproduce</span></pre>
+  README   <span class="c"># method + how to reproduce</span></pre>
+          <p style="margin-top:12px">The README describes the method, how to reproduce the results, the software dependencies, all external data and pretrained models used, and any AI tools used during development.</p>
         </div>
       </div>
       <div class="reveal">
         <h3>Rules</h3>
         <ul class="rules">
-          <li>Each person may belong to <b>only one</b> team.</li>
+          <li>Each team may consist of one to six members, including the team leader. Each participant may belong to <b>only one</b> team.</li>
           <li>The organizers and their PhD students may not take part, as required by the ICASSP 2027 Grand Challenge rules.</li>
           <li>Models may use only the inputs provided for each task, from the same recording up to time <i>t</i>, and nothing after <i>t</i>.</li>
           <li>Final submissions must include the complete code. Results that cannot be reproduced from it may be excluded from the ranking.</li>
+          <li>AI tools, such as coding assistants, may be used if this is described in the README. Team members must be people: AI agents cannot register or take part on their own. Teams are responsible for their submissions and must be able to explain and reproduce them on request.</li>
           <li>Participants retain ownership of their methods and models; open-sourcing after the challenge is encouraged.</li>
           <li>By submitting, participants grant the organizers permission to use the submitted materials for evaluation and challenge-related publications, and are responsible for not infringing third-party rights.</li>
           <li>IP rights for the data and baseline code remain with the organizers.</li>
@@ -591,14 +594,14 @@ footer a{color:#c4d4e2}
     </div>
 
     <h3 style="margin-top:56px">Prizes &amp; publication</h3>
-    <p class="muted" style="font-size:15px;max-width:760px">A prize pool of USD 5,000, funded by the IEEE SPS Challenge Program, will be awarded to the winning teams. How it is split across the tasks will be announced with the task details.</p>
+    <p class="muted" style="font-size:15px;max-width:760px">A prize pool of USD 5,000 is funded by the IEEE SPS Challenge Program. The prize allocation and conditions will be announced once confirmed by IEEE SPS.</p>
     <div class="prize-grid one reveal">
       <div class="prize"><div class="amt">USD 5,000</div><div class="who">Prize pool · funded by the IEEE SPS Challenge Program</div></div>
     </div>
     <div class="perks">
-      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><b>2-page ICASSP paper</b><p>The top five teams are invited to submit a 2-page paper published in the ICASSP 2027 proceedings.</p></div></div>
-      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-6 9 6M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></div><div><b>Present in Toronto</b><p>Winners present their approaches at the dedicated ICASSP 2027 SPGC session.</p></div></div>
-      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></div><div><b>Journal invitation</b><p>Teams presenting in person are invited to submit a full-length paper to the IEEE Open Journal of Signal Processing (OJ-SP).</p></div></div>
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><b>ICASSP paper invitation</b><p>Up to five top-ranked teams are invited to submit a 2-page paper. Accepted papers are published in the ICASSP 2027 proceedings.</p></div></div>
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-6 9 6M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></div><div><b>Conference presentation</b><p>Teams with accepted papers register for ICASSP 2027 and present their work in person at the Grand Challenge session in Toronto.</p></div></div>
+      <div class="perk reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></div><div><b>Journal invitation</b><p>Teams presenting in person at ICASSP 2027 are invited to submit a full-length paper to the IEEE Open Journal of Signal Processing (OJ-SP).</p></div></div>
     </div>
   </div>
 </section>
@@ -624,7 +627,7 @@ footer a{color:#c4d4e2}
           <p class="kicker" style="margin:0">Conference</p>
           <div class="big">ICASSP 2027</div>
           <p class="muted">Toronto, Canada · May 16–21, 2027</p>
-          <p style="font-size:15px;color:var(--ink-2);margin:0">The challenge concludes at the ICASSP 2027 Grand Challenge session, where the top teams present their work.</p>
+          <p style="font-size:15px;color:var(--ink-2);margin:0">The challenge concludes at the ICASSP 2027 Grand Challenge session, where teams with accepted papers present their work.</p>
         </div>
         <div class="icassp" style="margin-top:16px">
           <p class="kicker" style="margin:0">Challenge program</p>
@@ -683,6 +686,8 @@ footer a{color:#c4d4e2}
       <details><summary>How do I get the training data?</summary><p>Register your team. After you submit the registration form, the page shows the download link and the password. Teams that registered before the data release receive them by e-mail.</p></details>
       <details><summary>Do teams have to take part in every task?</summary><p>No. Each task is ranked separately, and teams may take part in one or more tasks.</p></details>
       <details><summary>Why submit a model rather than predictions?</summary><p>The test recordings are continuous: anyone holding the test inputs could look at later frames to infer whether the link will be blocked or which beam comes next. Running every model on the organizers' side rules this out and evaluates all teams under the same conditions.</p></details>
+      <details><summary>Can I use AI coding assistants or agents?</summary><p>Yes, under human supervision. Describe briefly in the README which tools you used and for what. AI agents cannot register or take part on their own.</p></details>
+      <details><summary>Can I use external data or pretrained models?</summary><p>Yes, if they are publicly available and listed in the README of your final submission. See Section 7.2 of the <a data-link="docs" href="#resources">participant guidelines</a>.</p></details>
       <details><summary>What happens to my code?</summary><p>It is used only by the organizers to verify and reproduce your results. You keep ownership of your methods and models, and we encourage you to open-source them after the challenge.</p></details>
     </div>
   </div>
