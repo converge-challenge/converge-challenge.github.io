@@ -272,6 +272,16 @@ pre.tree .h{color:#5ee0ee}
 .perk .ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--warm-soft);color:var(--warm)}
 .perk p{margin:0;font-size:15px;color:var(--ink-2)}
 
+/* latest updates */
+#news{padding:28px 0}
+.news{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.news-ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--warm-soft);color:var(--warm)}
+.news-h{font-size:17px;margin:0 0 6px}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.news-list li:first-child{border-top:0}
+.news-list time{font:500 13.5px "JetBrains Mono",monospace;color:var(--muted);padding-top:2px}
+@media (max-width:600px){.news-list li{grid-template-columns:1fr;gap:2px}}
 /* timeline */
 .timeline{position:relative;margin:0;padding:0;list-style:none}
 .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -403,6 +413,22 @@ footer a{color:#c4d4e2}
 </header>
 
 <main>
+
+<!-- ============ LATEST UPDATES (newest first) ============ -->
+<section id="news">
+  <div class="wrap">
+    <div class="news reveal">
+      <div class="news-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+      <div>
+        <h2 class="news-h">Latest updates</h2>
+        <ul class="news-list">
+          <li><time datetime="2026-12-20">Dec 20, 2026</time><span>Training data, starting kit and participant guidelines released. <a href="#resources">Get them here</a>.</span></li>
+          <li><span></span><span>Registration open. <a href="#register">Register your team</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ OVERVIEW ============ -->
 <section id="overview">
@@ -560,7 +586,6 @@ footer a{color:#c4d4e2}
           <li>Participants retain ownership of their methods and models; open-sourcing after the challenge is encouraged.</li>
           <li>By submitting, participants grant the organizers permission to use the submitted materials for evaluation and challenge-related publications, and are responsible for not infringing third-party rights.</li>
           <li>IP rights for the data and baseline code remain with the organizers.</li>
-          <li>The complete rules are in the <a data-link="docs" href="#resources">participant guidelines</a>.</li>
         </ul>
       </div>
     </div>
@@ -584,7 +609,7 @@ footer a{color:#c4d4e2}
     <h2 class="sec">Important dates</h2>
     <div class="two" style="margin-top:28px">
       <ol class="timeline reveal" id="tl">
-        <li data-date="2026-12-20"><span class="pt"></span><div class="d">Dec 20, 2026</div><div class="e">Training data, starting kit &amp; guidelines released</div></li>
+        <li data-date="2026-12-20" data-done><span class="pt"></span><div class="d">Dec 20, 2026</div><div class="e">Training data, starting kit &amp; guidelines released</div></li>
         <li data-date="2027-01-12"><span class="pt"></span><div class="d">Jan 7–12, 2027</div><div class="e">Round 1 submissions</div></li>
         <li data-date="2027-01-10"><span class="pt"></span><div class="d">Jan 10, 2027</div><div class="e">Registration deadline</div></li>
         <li data-date="2027-01-14"><span class="pt"></span><div class="d">Jan 14, 2027</div><div class="e">Final submission deadline</div></li>
@@ -746,7 +771,7 @@ tick(); setInterval(tick, 1000);
   const now = new Date(); let marked = false;
   document.querySelectorAll("#tl li").forEach(li => {
     const end = aoeEnd(li.dataset.date), e = li.querySelector(".e");
-    if (end < now) { li.classList.add("done"); e.insertAdjacentHTML("beforeend",'<span class="badge">done</span>'); }
+    if (li.hasAttribute("data-done") || end < now) { li.classList.add("done"); e.insertAdjacentHTML("beforeend",'<span class="badge">done</span>'); }
     else if (!marked) { li.classList.add("next"); e.insertAdjacentHTML("beforeend",'<span class="badge">next</span>'); marked = true; }
   });
 })();
