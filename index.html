@@ -6,7 +6,7 @@
 <title>CONVERGE Challenge 2027</title>
 <meta name="description" content="CONVERGE Challenge 2027 — Multimodal Learning for 6G Wireless Communications. An IEEE SPS Challenge and ICASSP 2027 Signal Processing Grand Challenge on blockage prediction and beam prediction with synchronized vision and radio data recorded in a real-world mmWave deployment.">
 <meta property="og:title" content="CONVERGE Challenge 2027: Multimodal Learning for 6G Wireless Communications">
-<meta property="og:description" content="IEEE SPS Challenge · ICASSP 2027 Grand Challenge · Blockage and beam prediction · Real-world mmWave + RGB-D data · USD 5,000 prize pool · Registration open">
+<meta property="og:description" content="IEEE SPS Challenge · ICASSP 2027 Grand Challenge · Blockage and beam prediction · Real-world mmWave + RGB-D data · USD 5,000 prize pool · Training data released · Registration open">
 <meta property="og:image" content="https://converge-challenge.github.io/assets/hallway_hero.jpg">
 <meta property="og:url" content="https://converge-challenge.github.io/">
 <meta property="og:type" content="website">
@@ -211,6 +211,9 @@ section.alt .site{background:var(--bg)}
 .mod h3{font-size:17px;display:flex;align-items:center;gap:10px}
 .mod h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .mod p{font-size:15px;color:var(--ink-2);margin:0}
+.res .mod{display:flex;flex-direction:column;gap:14px}
+.res .mod h3{margin:0}
+.res .mod .btn{margin-top:auto;align-self:flex-start}
 
 .baseline{display:grid;gap:16px;margin-top:8px}
 @media (min-width:860px){.baseline{grid-template-columns:repeat(3,1fr)}}
@@ -243,6 +246,10 @@ section.alt .step{background:var(--bg)}
 pre.tree{margin:0;background:var(--hero-1);color:#cfe3ee;border-radius:12px;padding:18px 20px;font:13.5px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
 pre.tree .c{color:#6f8aa0}
 pre.tree .h{color:#5ee0ee}
+.phase{margin-top:24px}
+.phase h4{margin:0 0 6px;font-size:17px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.phase h4 span{font:500 13.5px "JetBrains Mono",monospace;color:var(--muted)}
+.phase p{font-size:15px;color:var(--ink-2);margin:0 0 12px}
 .reg{display:grid;gap:24px;margin-top:20px;padding:26px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);scroll-margin-top:80px}
 @media (min-width:860px){.reg{grid-template-columns:1fr 1fr;align-items:center}}
 .reg h3{margin-top:0}
@@ -371,7 +378,7 @@ footer a{color:#c4d4e2}
         <p class="sub">Leverage synchronized real-world visual and radio data to develop innovative machine learning solutions for next-generation wireless communications.</p>
         <div class="btns">
           <a class="btn btn-primary" data-link="register" href="#register">Register your team</a>
-          <a class="btn btn-ghost" href="#overview">Call for participation</a>
+          <a class="btn btn-ghost" href="#resources">Guidelines &amp; starting kit</a>
         </div>
       </div>
       <aside class="countdown" id="countdown" aria-live="polite">
@@ -429,8 +436,9 @@ footer a{color:#c4d4e2}
       <article class="task reveal" style="--c:var(--t1)">
         <div class="num">TASK 01</div>
         <h3>Blockage Prediction</h3>
-        <p>Forecast whether the line of sight between the base station and the user will be blocked a short time ahead, so the network can adapt before the link drops.</p>
-        <svg class="cfig" viewBox="0 -22 290 200" role="img" aria-label="A person or object moves toward the line of sight between the base station and the UE. Task 1 predicts whether the line of sight will be blocked at time t + Δ.">
+        <p>Predict whether the UE will be blocked by a person or an object, as seen by the camera next to the base station, so the network can adapt before the link drops.</p>
+        <div class="chips"><span class="chip">500 ms ahead</span><span class="chip">blocked or not</span><span class="chip">macro F1-score</span></div>
+        <svg class="cfig" viewBox="0 -22 290 200" role="img" aria-label="A person or object moves toward the line of sight between the base station and the UE. Task 1 predicts whether the UE will be blocked at time t + Δ.">
           <defs><marker id="arT1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
           <line class="los" x1="58" y1="78" x2="262" y2="78"/>
           <g transform="translate(40 78)"><polygon class="mast" points="-2.5,9 2.5,9 9,52 -9,52"/><line class="base" x1="-14" y1="52" x2="14" y2="52"/><rect class="ant" x="-4" y="-11" width="8" height="20" rx="2"/><rect class="camb" x="-10.5" y="20.5" width="21" height="13" rx="3"/><circle class="lens" cx="0" cy="27" r="4.6"/><circle class="lens-i" cx="0" cy="27" r="2.2"/><path class="sig" d="M9 -5A7 7 0 0 1 9 5M13 -8.5A11 11 0 0 1 13 8.5"/></g>
@@ -449,8 +457,9 @@ footer a{color:#c4d4e2}
       <article class="task reveal" style="--c:var(--t4)">
         <div class="num">TASK 02</div>
         <h3>Beam Prediction</h3>
-        <p>Predict which beam will be best a short time ahead, reducing the overhead of exhaustive beam training.</p>
-        <svg class="cfig" viewBox="0 0 290 200" role="img" aria-label="Top view: the base station has six beams. The UE is in one beam now and moves into another. Task 2 predicts the best beam at time t + Δ.">
+        <p>Predict which of the six beams the base station will use to serve the UE, as a first and a second choice, reducing the overhead of exhaustive beam training.</p>
+        <div class="chips"><span class="chip">480 ms ahead</span><span class="chip">two beams</span><span class="chip">top-2 accuracy</span></div>
+        <svg class="cfig" viewBox="0 0 290 200" role="img" aria-label="Top view: the base station has six beams. The UE is in one beam now and moves into another. Task 2 predicts the serving beam at time t + Δ.">
           <defs><marker id="arT2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
           <polygon class="beam" points="40,100 164.9,13.9 177.9,36.6"/>
           <polygon class="beam" points="40,100 180.1,41.4 188.1,66.3"/>
@@ -463,13 +472,13 @@ footer a{color:#c4d4e2}
           <path class="move" d="M166 99 Q172 114 162 125" marker-end="url(#arT2)"/>
           <rect class="fut" x="151" y="128" width="11" height="20" rx="2"/>
           <text x="200" y="88">beam now (t)</text>
-          <text class="k" x="196" y="152">best at t + Δ?</text>
+          <text class="k" x="196" y="152">beam at t + Δ?</text>
           <text x="40" y="172" text-anchor="middle">base station</text>
           <text x="40" y="186" text-anchor="middle">6 beams</text>
         </svg>
       </article>
     </div>
-    <div class="note"><b>Full task definitions follow with the data.</b> Prediction horizons, input and output formats and evaluation metrics will be released together with the dataset and the starting kit. Registered teams will be notified by e-mail.</div>
+    <div class="note"><b>Full task definitions are in the <a data-link="docs" href="#resources">participant guidelines</a>.</b> They describe the inputs and outputs of each step, the evaluation metrics and the submission format. The <a data-link="baseline" href="#resources">starting kit</a> implements them in code.</div>
   </div>
 </section>
 
@@ -477,7 +486,7 @@ footer a{color:#c4d4e2}
 <section id="data">
   <div class="wrap">
     <h2 class="sec">Dataset</h2>
-    <p class="intro">All data for this edition are recorded at a real-world site. Vision and radio are time-synchronized with the Precision Time Protocol (PTP). For every task, models may use any visual and radio data from the same recording up to the current time.</p>
+    <p class="intro">All data for this edition are recorded at a real-world site. Vision and radio are time-synchronized with the Precision Time Protocol (PTP). Models may use the inputs provided for each task, from the same recording up to the current time. In Task 2, the serving beam is what you predict, so it is not an input.</p>
     <div class="sites one" style="margin-top:28px">
       <article class="site reveal">
         <figure><img src="assets/eurecom.jpg" alt="EURECOM entrance hall, with the 28 GHz radio unit mounted on the left wall" loading="lazy"></figure>
@@ -491,11 +500,16 @@ footer a{color:#c4d4e2}
     </div>
 
     <div class="mods">
-      <div class="mod reveal"><h3><i style="background:var(--t4)"></i>Visual data</h3><p>Stereo RGB images and disparity maps from the RGB-D camera, with calibration parameters for metric-scale processing.</p></div>
-      <div class="mod reveal"><h3><i style="background:var(--t1)"></i>Radio data</h3><p>Uplink SRS channel estimates of the mmWave link, together with the serving beam of the base station.</p></div>
+      <div class="mod reveal"><h3><i style="background:var(--t4)"></i>Visual data</h3><p>Colour images and disparity maps from the stereo RGB-D camera, 12 frames per second, with the calibration parameters. Faces are blurred.</p></div>
+      <div class="mod reveal"><h3><i style="background:var(--t1)"></i>Radio data</h3><p>Uplink SRS channel estimates of the mmWave link every 40 ms, together with the serving beam of the base station.</p></div>
       <div class="mod reveal"><h3><i style="background:var(--accent)"></i>Ground truth</h3><p>Annotated blockage states (Task 1) and the beam selected by the base station's beam management (Task 2).</p></div>
     </div>
-    <p class="muted" style="margin-top:20px;font-size:15px">A fully labeled training set, a baseline and a starting kit will be released in mid-December 2026, together with the data specification. Final rankings use a held-out test set whose inputs and labels remain private.</p>
+    <h3 id="resources" style="margin-top:48px;scroll-margin-top:80px">Guidelines, starting kit and data</h3>
+    <div class="mods res">
+      <div class="mod reveal"><h3>Participant guidelines</h3><p>Tasks, data format, model interface, evaluation and rules, in one PDF.</p><a class="btn btn-line" data-link="docs" href="#resources">Open the guidelines (PDF)</a></div>
+      <div class="mod reveal"><h3>Starting kit</h3><p>Data loader, evaluation program, model check, reference models and baselines, on GitHub.</p><a class="btn btn-line" data-link="baseline" href="#resources">Go to the starting kit</a></div>
+      <div class="mod reveal"><h3>Training data</h3><p>About 12 GB in seven ZIP archives. After you register, the download link and the password are shown.</p><a class="btn btn-line" href="#register">Register to get the data</a></div>
+    </div>
   </div>
 </section>
 
@@ -505,14 +519,14 @@ footer a{color:#c4d4e2}
     <h2 class="sec">Guidelines for participants</h2>
     <div class="steps" style="margin-top:28px">
       <div class="step reveal"><h3>Register</h3><p>Register your team: team name, each member's full name and affiliation, and a contact e-mail. See below.</p></div>
-      <div class="step reveal"><h3>Build</h3><p>Download the training data, baseline and starting kit once they are released, and develop your models.</p></div>
-      <div class="step reveal"><h3>Submit</h3><p>Submit your trained model together with your complete code. The organizers run the model on the hidden test set.</p></div>
+      <div class="step reveal"><h3>Build</h3><p>After registering, you get the link and the password for the training data. Download it together with the starting kit, and develop your models.</p></div>
+      <div class="step reveal"><h3>Submit</h3><p>Test your models on the leaderboard in Round 1, then hand in your final models with the complete code.</p></div>
     </div>
 
     <div class="reg reveal" id="register">
       <div>
         <h3>Register your team</h3>
-        <p class="muted" style="font-size:15px;margin:0">Each person may belong to only one team. One form per team.</p>
+        <p class="muted" style="font-size:15px;margin:0">Each person may belong to only one team. One form per team. After you submit the form, you will see the link and the password for the training data.</p>
       </div>
       <div class="btns" style="margin-top:0"><a class="btn btn-primary" data-link="register" href="#register">Open the registration form</a></div>
     </div>
@@ -520,23 +534,33 @@ footer a{color:#c4d4e2}
     <div class="two" style="margin-top:44px">
       <div class="reveal">
         <h3>What you submit</h3>
-        <p class="muted" style="font-size:15px">Teams submit trained models (ONNX) and their complete code. The organizers run each model on the hidden test set, so all teams are evaluated under the same conditions.</p>
-<pre class="tree"><span class="h">final submission</span>, per task
-  model    <span class="c"># ONNX</span>
+        <p class="muted" style="font-size:15px">The organizers run each submitted model on the hidden test set.</p>
+        <div class="phase">
+          <h4>Round 1 (development) <span>January 7–12, 2027</span></h4>
+          <p>Submit models within the daily limit and see your scores on a public leaderboard. The scores use about half of the test set and do not count for the final ranking. The submission link will be available before January 7, 2027.</p>
+<pre class="tree"><span class="h">round 1</span>, per task
+  model    <span class="c"># ONNX</span></pre>
+        </div>
+        <div class="phase">
+          <h4>Final submission <span>January 13–14, 2027</span></h4>
+          <p>Each team hands in one ZIP file. The models are scored on the whole test set, and only this score decides the ranking.</p>
+<pre class="tree"><span class="h">final submission</span>, one ZIP file
+  model    <span class="c"># ONNX, one per task</span>
   code     <span class="c"># training + inference</span>
   README   <span class="c"># how to reproduce</span></pre>
+        </div>
       </div>
       <div class="reveal">
         <h3>Rules</h3>
         <ul class="rules">
           <li>Each person may belong to <b>only one</b> team.</li>
           <li>The organizers and their PhD students may not take part, as required by the ICASSP 2027 Grand Challenge rules.</li>
-          <li>Models may freely use any data from the same recording up to time <i>t</i>, and nothing after <i>t</i>.</li>
+          <li>Models may use only the inputs provided for each task, from the same recording up to time <i>t</i>, and nothing after <i>t</i>.</li>
           <li>Final submissions must include the complete code. Results that cannot be reproduced from it may be excluded from the ranking.</li>
           <li>Participants retain ownership of their methods and models; open-sourcing after the challenge is encouraged.</li>
           <li>By submitting, participants grant the organizers permission to use the submitted materials for evaluation and challenge-related publications, and are responsible for not infringing third-party rights.</li>
           <li>IP rights for the data and baseline code remain with the organizers.</li>
-          <li>Detailed rules are published with the starting kit.</li>
+          <li>The complete rules are in the <a data-link="docs" href="#resources">participant guidelines</a>.</li>
         </ul>
       </div>
     </div>
@@ -560,9 +584,10 @@ footer a{color:#c4d4e2}
     <h2 class="sec">Important dates</h2>
     <div class="two" style="margin-top:28px">
       <ol class="timeline reveal" id="tl">
-        <li data-date="2026-12-20"><span class="pt"></span><div class="d">Mid-December 2026</div><div class="e">Training data, baseline &amp; starting kit release</div></li>
+        <li data-date="2026-12-20"><span class="pt"></span><div class="d">Dec 20, 2026</div><div class="e">Training data, starting kit &amp; guidelines released</div></li>
+        <li data-date="2027-01-12"><span class="pt"></span><div class="d">Jan 7–12, 2027</div><div class="e">Round 1 submissions</div></li>
         <li data-date="2027-01-10"><span class="pt"></span><div class="d">Jan 10, 2027</div><div class="e">Registration deadline</div></li>
-        <li data-date="2027-01-14"><span class="pt"></span><div class="d">Jan 14, 2027</div><div class="e">Submission deadline</div></li>
+        <li data-date="2027-01-14"><span class="pt"></span><div class="d">Jan 14, 2027</div><div class="e">Final submission deadline</div></li>
         <li data-date="2027-01-18"><span class="pt"></span><div class="d">Jan 18, 2027</div><div class="e">Results &amp; rankings notification</div></li>
         <li data-date="2027-01-23"><span class="pt"></span><div class="d">Jan 23, 2027</div><div class="e">2-page papers due (by invitation)</div></li>
         <li data-date="2027-01-25"><span class="pt"></span><div class="d">Jan 25, 2027</div><div class="e">Paper acceptance notification</div></li>
@@ -629,9 +654,9 @@ footer a{color:#c4d4e2}
   <div class="wrap">
     <h2 class="sec">FAQ</h2>
     <div style="max-width:860px;margin-top:24px" class="reveal">
-      <details><summary>When will the data and the full task details be available?</summary><p>In mid-December 2026, together with the baseline and the starting kit. The release includes the task definitions, prediction horizons, input and output formats, evaluation metrics and submission instructions. Registered teams are notified by e-mail.</p></details>
+      <details><summary>Where are the full task details and rules?</summary><p>In the <a data-link="docs" href="#resources">participant guidelines</a> (PDF): task definitions, inputs and outputs, evaluation metrics, submission format and rules. The <a data-link="baseline" href="#resources">starting kit</a> on GitHub implements the data loading, the steps and the scores, and checks that your model has the right interface.</p></details>
+      <details><summary>How do I get the training data?</summary><p>Register your team. After you submit the registration form, the page shows the download link and the password. Teams that registered before the data release receive them by e-mail.</p></details>
       <details><summary>Do teams have to take part in every task?</summary><p>No. Each task is ranked separately, and teams may take part in one or more tasks.</p></details>
-      <details><summary>Can I use only radio data, or only vision?</summary><p>Yes. Any combination of the provided modalities is allowed, as long as only data from the same recording up to time <i>t</i> is used.</p></details>
       <details><summary>Why submit a model rather than predictions?</summary><p>The test recordings are continuous: anyone holding the test inputs could look at later frames to infer whether the link will be blocked or which beam comes next. Running every model on the organizers' side rules this out and evaluates all teams under the same conditions.</p></details>
       <details><summary>What happens to my code?</summary><p>It is used only by the organizers to verify and reproduce your results. You keep ownership of your methods and models, and we encourage you to open-source them after the challenge.</p></details>
     </div>
@@ -674,13 +699,13 @@ const CONFIG = {
   links: {
     register: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jTvCgGGRI0K1UW1GnegVsMMdH8aEGTlHuivVrX3seZVUNFlMRFJaVkxFNVJLT09SVTJaVkRIQ1o5TC4u",   // Microsoft Forms link (empty → on-page e-mail instructions)
     data:     "",   // IEEE DataPort dataset page
-    baseline: "",   // GitHub repository with baseline code
-    docs:     ""    // data specification / documentation
+    baseline: "https://github.com/converge-challenge/starting-kit",   // starting kit with the baselines
+    docs:     "https://github.com/converge-challenge/starting-kit/blob/main/CONVERGE_Challenge_2027_Guidelines.pdf"    // participant guidelines (PDF in the kit repository)
   },
   // Deadlines are taken as end of day, Anywhere on Earth (UTC-12).
   deadlines: [
     { label: "Registration deadline", date: "2027-01-10" },
-    { label: "Submission deadline",   date: "2027-01-14" },
+    { label: "Final submission deadline", date: "2027-01-14" },
     { label: "2-page papers due",     date: "2027-01-23" },
     { label: "Camera-ready",          date: "2027-01-28" }
   ]
